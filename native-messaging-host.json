@@ -1,0 +1,9 @@
+{
+  "name": "com.animesaturn.grabber",
+  "description": "Native messaging host for AnimeSaturn grabber",
+  "path": "G:\\Workspace\\animesaturnscrapper\\native_host.cmd",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://boajefkgmgpgdlekhblleljdgcboocpm/"
+  ]
+}

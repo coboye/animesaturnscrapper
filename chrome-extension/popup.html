@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AnimeSaturn Grabber</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; width: 420px; max-width: 420px; padding: 16px; background: #10131a; color: #e6e9f0; }
+    h1 { font-size: 1.2rem; margin: 10px 0 14px; text-align: center; }
+    .popup-header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .popup-header img { display: block; }
+    #app-icon { width: 32px; height: 32px; }
+    #app-logo { width: 180px; max-width: 100%; height: auto; }
+    .header-text { font-size: 1.15rem; font-weight: 700; color: #ffffff; letter-spacing: 0.05em; }
+    label { display: block; margin-bottom: 10px; font-size: 0.95rem; }
+    input { width: 100%; box-sizing: border-box; padding: 10px 12px; margin-top: 4px; border-radius: 10px; border: 1px solid #3d245d; background: #16142a; color: #f3f4f9; }
+    button { width: 100%; padding: 12px; margin-top: 12px; border: none; border-radius: 10px; background: linear-gradient(135deg, #863dba, #a05bdf); color: white; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: 0.55; cursor: default; }
+    #progress-container { margin-top: 16px; height: 12px; background: #1a1030; border-radius: 999px; overflow: hidden; display: none; }
+    #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #863dba, #b082e6); transition: width 0.25s ease; }
+    #progress-text { margin-top: 8px; font-size: 0.92rem; color: #c7b9dd; display: none; }
+    #console { margin-top: 18px; padding: 14px; min-height: 160px; background: #0d1118; border: 1px solid #21293d; border-radius: 16px; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.45; color: #d9dee8; overflow-y: auto; white-space: pre-wrap; display: none; }
+    .log-line { margin: 0 0 8px; }
+    .log-line.system { color: #8ab4ff; }
+    .log-line.success { color: #7bff94; }
+    .log-line.error { color: #ff8c8c; }
+    .log-line.info { color: #c8d4ff; }
+    #summary-card { display: none; margin-top: 16px; padding: 14px; border-radius: 16px; background: #111620; border: 1px solid #293150; color: #d9dde8; }
+    #summary-card h2 { margin: 0 0 10px; font-size: 1rem; }
+    #summary-text { font-size: 0.93rem; color: #c0c9d8; }
+    .spinner { width: 32px; height: 32px; margin: 0 auto; border: 4px solid rgba(255,255,255,0.12); border-top-color: #65d7ff; border-radius: 50%; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #download-links-button, #copy-links-button { width: 100%; padding: 12px; border: none; border-radius: 10px; background: linear-gradient(135deg, #53d3ff, #4f7dff); color: white; cursor: pointer; margin-top: 12px; }
+    #download-links-button:disabled, #copy-links-button:disabled { opacity: 0.55; cursor: default; }
+    #toggle-log-button { width: 100%; padding: 12px; margin-top: 12px; border: 1px solid #2c3449; border-radius: 10px; background: transparent; color: #cdd6f4; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="popup-header">
+    <img id="app-logo" src="https://cdn.animesaturn.cx/static/images/general/AnimeSaturnLogo.svg" alt="AnimeSaturn logo">
+    <span class="header-text">Grabber</span>
+  </div>
+  <form id="grab-form">
+    <label>
+      Current URL
+      <input id="url" type="text" readonly>
+    </label>
+    <button id="run-button" type="submit">Run grabber</button>
+  </form>
+  <button id="toggle-log-button" type="button">Show log</button>
+  <div id="progress-container"><div id="progress-bar"></div></div>
+  <div id="progress-text"></div>
+  <div id="spinner" aria-live="polite" style="display:none; margin-top:16px; text-align:center;">
+    <div class="spinner"></div>
+  </div>
+  <div id="summary-card" style="display:none; margin-top:16px; padding:14px; border-radius:16px; background:#111620; border:1px solid #293150; color:#d9dde8;">
+    <h2>Summary</h2>
+    <div id="summary-text"></div>
+    <button id="download-links-button" type="button" disabled>Download link list</button>
+    <button id="copy-links-button" type="button" disabled>Copy links to clipboard</button>
+  </div>
+  <div id="console"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

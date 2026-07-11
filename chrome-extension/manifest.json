@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AnimeSaturn Grabber Launcher",
+  "version": "1.0",
+  "description": "Send the current tab URL to AnimeSaturn grabber via native messaging.",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "Launch AnimeSaturn Grabber",
+    "default_popup": "popup.html"
+  }
+}

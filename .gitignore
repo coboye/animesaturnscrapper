@@ -1,0 +1,30 @@
+# Node dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code workspace settings
+.vscode/
+
+# OS generated files
+*.lnk
+
+# Temporary files
+*.tmp
+*.temp
+
+# Native messaging / local state
+*.log
+
+# Optional build output
+dist/
+build/
